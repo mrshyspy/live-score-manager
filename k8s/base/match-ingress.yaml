@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: match-test123-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: match-test123.yourdomain.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: match-test123
+                port:
+                  number: 80
