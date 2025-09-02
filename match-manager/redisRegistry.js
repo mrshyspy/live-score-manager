@@ -1,5 +1,9 @@
 const redis = require('redis');
-const client = redis.createClient({ url: 'redis://redis.default.svc.cluster.local:6379' });
+
+const redisUrl = process.env.REDIS_URL || 'redis://redis:6379';
+const client = redis.createClient({
+  url: redisUrl
+});
 
 client.connect().catch(console.error);
 

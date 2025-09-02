@@ -8,6 +8,7 @@ const PORT = 4000;
 
 app.use(cors());
 app.use(express.json());
+const kafkaBrokers = process.env.KAFKA_BROKERS || 'kafka:9092'; 
 
 app.post('/start-match', async (req, res) => {
     console.log('Received request to start match');
@@ -27,7 +28,7 @@ app.post('/send-update', async (req, res) => {
   const { matchId, message } = req.body;
   if (!matchId || !message) return res.status(400).json({ error: 'matchId and message required' });
 
-  const kafka = new Kafka({ brokers: ['localhost:39092'] });
+  const kafka = new Kafka({ brokers: [kafkaBrokers] });
   const producer = kafka.producer();
 
   await producer.connect();

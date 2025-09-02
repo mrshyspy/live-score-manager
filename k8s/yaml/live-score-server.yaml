@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: live-score-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: live-score-server
+  template:
+    metadata:
+      labels:
+        app: live-score-server
+    spec:
+      containers:
+        - name: live-score-server
+          image: mrshyspy/live-score-server:1.2
+          ports:
+            - containerPort: 3000
+          env:
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: KAFKA_BROKERS
+              value: kafka:9092
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: live-score-server
+spec:
+  selector:
+    app: live-score-server
+  ports:
+    - port: 3000
+      targetPort: 3000
+  type: ClusterIP

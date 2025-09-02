@@ -1,7 +1,9 @@
 // match-manager/publishUpdate.js
 const { Kafka } = require('kafkajs');
 
-const kafka = new Kafka({ brokers: ['localhost:39092'] });
+const kafkaBrokers = process.env.KAFKA_BROKERS || 'kafka:9092';
+
+const kafka = new Kafka({ brokers: [kafkaBrokers] });
 
 async function publishUpdate(matchId, message) {
   const topic = `match.${matchId}`;

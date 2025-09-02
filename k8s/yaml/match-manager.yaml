@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: match-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: match-manager
+  template:
+    metadata:
+      labels:
+        app: match-manager
+    spec:
+      containers:
+        - name: match-manager
+          image: mrshyspy/match-manager:1.2
+          ports:
+            - containerPort: 4000
+          env:
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: KAFKA_BROKERS
+              value: kafka:9092
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: match-manager
+spec:
+  selector:
+    app: match-manager
+  ports:
+    - port: 4000
+      targetPort: 4000
+  type: ClusterIP

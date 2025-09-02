@@ -15,4 +15,4 @@ COPY . .
 EXPOSE 3000
 
 # Start the SSE + Kafka consumer server
-CMD ["node", "index.js"]
+CMD ["npm", "start"]

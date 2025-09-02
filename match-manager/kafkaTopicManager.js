@@ -1,7 +1,9 @@
 const { Kafka } = require('kafkajs');
 
+const kafkaBrokers = process.env.KAFKA_BROKERS || 'kafka:9092';
+
 const kafka = new Kafka({
-  brokers: ['localhost:39092'], // adjust for your setup
+  brokers: [kafkaBrokers],
 });
 
 const admin = kafka.admin();

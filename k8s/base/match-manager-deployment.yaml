@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: match-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: match-manager
+  template:
+    metadata:
+      labels:
+        app: match-manager
+    spec:
+      containers:
+        - name: match-manager
+          image: match-manager:latest
+          ports:
+            - containerPort: 4000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: match-manager
+spec:
+  selector:
+    app: match-manager
+  ports:
+    - protocol: TCP
+      port: 4000
+      targetPort: 4000
+  type: NodePort

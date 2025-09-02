@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /match-manager(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: match-manager
+                port:
+                  number: 4000
+
+          - path: /live-score(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: live-score-server
+                port:
+                  number: 3000
