@@ -8,6 +8,7 @@ const Redis = require('ioredis');
 const redisUrl = process.env.REDIS_URL || 'redis://redis:6379';
 const redis = new Redis(redisUrl);
 
+// Example match ID; in a real scenario, this could be dynamic or come from config
 const MATCH_ID='12345';
 
 const PORT = process.env.PORT || 3000;
